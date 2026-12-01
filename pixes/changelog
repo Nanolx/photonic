@@ -1,3 +1,9 @@
+pixes (1.2.3-2nano) unstable; urgency=medium
+
+  * rebuilt against latest flutter/libraries, fixing login issues
+
+ -- Christopher Roy Bratusek <nano@jpberlin.de>  Tue, 01 Dec 2026 19:55:20 +0100
+
 pixes (1.2.3-1nano) unstable; urgency=medium
 
   * Initial release.

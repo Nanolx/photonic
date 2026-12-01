@@ -1,0 +1,1134 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Christopher Roy Bratusek <nano@jpberlin.de>
+Date: Dez, 01 2026 12:13:21 +0100
+Subject: [PATCH] <short summary of the patch>
+
+TODO: Put a short summary on the line above and replace this paragraph
+with a longer explanation of this change. Complete the meta-information
+with other relevant fields (see below for details). To make it easier, the
+information below has been extracted from the changelog. Adjust it or drop
+it.
+
+---
+The information above should follow the Patch Tagging Guidelines,
+see https://dep.debian.net/deps/dep3/ to learn about the format. Here
+are templates for supplementary fields that you might want to add:
+
+Origin: (upstream|backport|vendor|other), (<patch-url>|commit:<commit-id>)
+Bug: <upstream-bugtracker-url>
+Bug-<Vendor>: <vendor-bugtracker-url>
+Forwarded: (no|not-needed|<patch-forwarded-url>)
+Applied-Upstream: <version>, (<commit-url>|commit:<commid-id>)
+Reviewed-By: <name and email of someone who approved/reviewed the patch>
+
+--- pixes-1.2.3.orig/linux/flutter/generated_plugin_registrant.cc
++++ pixes-1.2.3/linux/flutter/generated_plugin_registrant.cc
+@@ -6,31 +6,27 @@
+ 
+ #include "generated_plugin_registrant.h"
+ 
++#include <app_links_linux/app_links_plugin_linux.h>
+ #include <dynamic_color/dynamic_color_plugin.h>
+ #include <file_selector_linux/file_selector_plugin.h>
+-#include <gtk/gtk_plugin.h>
+ #include <screen_retriever_linux/screen_retriever_linux_plugin.h>
+-#include <sqlite3_flutter_libs/sqlite3_flutter_libs_plugin.h>
+ #include <url_launcher_linux/url_launcher_plugin.h>
+ #include <window_manager/window_manager_plugin.h>
+ #include <zikzak_inappwebview_linux/in_app_web_view_flutter_plugin.h>
+ 
+ void fl_register_plugins(FlPluginRegistry* registry) {
++  g_autoptr(FlPluginRegistrar) app_links_linux_registrar =
++      fl_plugin_registry_get_registrar_for_plugin(registry, "AppLinksPluginLinux");
++  app_links_plugin_linux_register_with_registrar(app_links_linux_registrar);
+   g_autoptr(FlPluginRegistrar) dynamic_color_registrar =
+       fl_plugin_registry_get_registrar_for_plugin(registry, "DynamicColorPlugin");
+   dynamic_color_plugin_register_with_registrar(dynamic_color_registrar);
+   g_autoptr(FlPluginRegistrar) file_selector_linux_registrar =
+       fl_plugin_registry_get_registrar_for_plugin(registry, "FileSelectorPlugin");
+   file_selector_plugin_register_with_registrar(file_selector_linux_registrar);
+-  g_autoptr(FlPluginRegistrar) gtk_registrar =
+-      fl_plugin_registry_get_registrar_for_plugin(registry, "GtkPlugin");
+-  gtk_plugin_register_with_registrar(gtk_registrar);
+   g_autoptr(FlPluginRegistrar) screen_retriever_linux_registrar =
+       fl_plugin_registry_get_registrar_for_plugin(registry, "ScreenRetrieverLinuxPlugin");
+   screen_retriever_linux_plugin_register_with_registrar(screen_retriever_linux_registrar);
+-  g_autoptr(FlPluginRegistrar) sqlite3_flutter_libs_registrar =
+-      fl_plugin_registry_get_registrar_for_plugin(registry, "Sqlite3FlutterLibsPlugin");
+-  sqlite3_flutter_libs_plugin_register_with_registrar(sqlite3_flutter_libs_registrar);
+   g_autoptr(FlPluginRegistrar) url_launcher_linux_registrar =
+       fl_plugin_registry_get_registrar_for_plugin(registry, "UrlLauncherPlugin");
+   url_launcher_plugin_register_with_registrar(url_launcher_linux_registrar);
+--- pixes-1.2.3.orig/linux/flutter/generated_plugins.cmake
++++ pixes-1.2.3/linux/flutter/generated_plugins.cmake
+@@ -3,17 +3,17 @@
+ #
+ 
+ list(APPEND FLUTTER_PLUGIN_LIST
++  app_links_linux
+   dynamic_color
+   file_selector_linux
+-  gtk
+   screen_retriever_linux
+-  sqlite3_flutter_libs
+   url_launcher_linux
+   window_manager
+   zikzak_inappwebview_linux
+ )
+ 
+ list(APPEND FLUTTER_FFI_PLUGIN_LIST
++  jni
+ )
+ 
+ set(PLUGIN_BUNDLED_LIBRARIES)
+--- pixes-1.2.3.orig/macos/Flutter/GeneratedPluginRegistrant.swift
++++ pixes-1.2.3/macos/Flutter/GeneratedPluginRegistrant.swift
+@@ -9,10 +9,8 @@ import app_links
+ import device_info_plus
+ import dynamic_color
+ import file_selector_macos
+-import path_provider_foundation
+ import screen_retriever_macos
+ import share_plus
+-import sqlite3_flutter_libs
+ import url_launcher_macos
+ import window_manager
+ import zikzak_inappwebview_macos
+@@ -22,10 +20,8 @@ func RegisterGeneratedPlugins(registry:
+   DeviceInfoPlusMacosPlugin.register(with: registry.registrar(forPlugin: "DeviceInfoPlusMacosPlugin"))
+   DynamicColorPlugin.register(with: registry.registrar(forPlugin: "DynamicColorPlugin"))
+   FileSelectorPlugin.register(with: registry.registrar(forPlugin: "FileSelectorPlugin"))
+-  PathProviderPlugin.register(with: registry.registrar(forPlugin: "PathProviderPlugin"))
+   ScreenRetrieverMacosPlugin.register(with: registry.registrar(forPlugin: "ScreenRetrieverMacosPlugin"))
+   SharePlusMacosPlugin.register(with: registry.registrar(forPlugin: "SharePlusMacosPlugin"))
+-  Sqlite3FlutterLibsPlugin.register(with: registry.registrar(forPlugin: "Sqlite3FlutterLibsPlugin"))
+   UrlLauncherPlugin.register(with: registry.registrar(forPlugin: "UrlLauncherPlugin"))
+   WindowManagerPlugin.register(with: registry.registrar(forPlugin: "WindowManagerPlugin"))
+   InAppWebViewFlutterPlugin.register(with: registry.registrar(forPlugin: "InAppWebViewFlutterPlugin"))
+--- pixes-1.2.3.orig/pubspec.lock
++++ pixes-1.2.3/pubspec.lock
+@@ -5,42 +5,42 @@ packages:
+     dependency: "direct main"
+     description:
+       name: app_links
+-      sha256: "85ed8fc1d25a76475914fff28cc994653bd900bc2c26e4b57a49e097febb54ba"
++      sha256: "5f88447519add627fe1cbcab4fd1da3d4fed15b9baf29f28b22535c95ecee3e8"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "6.4.0"
++    version: "6.4.1"
+   app_links_linux:
+     dependency: transitive
+     description:
+       name: app_links_linux
+-      sha256: f5f7173a78609f3dfd4c2ff2c95bd559ab43c80a87dc6a095921d96c05688c81
++      sha256: "734aa57a2f65d1b35c3643384ccfbe668730157a08479bfa488e10a9da847853"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.0.3"
++    version: "1.0.5"
+   app_links_platform_interface:
+     dependency: transitive
+     description:
+       name: app_links_platform_interface
+-      sha256: "05f5379577c513b534a29ddea68176a4d4802c46180ee8e2e966257158772a3f"
++      sha256: "7546f09a6e93f4a2df2fe2bd40a5c6c64310ac461b036d82b43033be7a59f809"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.0.2"
++    version: "2.0.4"
+   app_links_web:
+     dependency: transitive
+     description:
+       name: app_links_web
+-      sha256: af060ed76183f9e2b87510a9480e56a5352b6c249778d07bd2c95fc35632a555
++      sha256: "382d32c6f486f15b1d7f5d6a37a70a481a4fc08382eef419d373169921a3e765"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.0.4"
++    version: "1.0.5"
+   archive:
+     dependency: "direct main"
+     description:
+       name: archive
+-      sha256: "2fde1607386ab523f7a36bb3e7edb43bd58e6edaf2ffb29d8a6d578b297fdbbd"
++      sha256: "2fda90592c0afd219c5e285618a98da835cd10df38372666093d25dfe457a2d0"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.0.7"
++    version: "4.7.1"
+   args:
+     dependency: transitive
+     description:
+@@ -53,10 +53,10 @@ packages:
+     dependency: transitive
+     description:
+       name: async
+-      sha256: "758e6d74e971c3e5aceb4110bfd6698efc7f501675bcfe0c775459a8140750eb"
++      sha256: e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.13.0"
++    version: "2.13.1"
+   boolean_selector:
+     dependency: transitive
+     description:
+@@ -77,18 +77,26 @@ packages:
+     dependency: transitive
+     description:
+       name: cli_util
+-      sha256: "53f32da4e0c381951938e2229e217f3568699e3113463daa382261e0c6fead9e"
++      sha256: d074d976edc0137e8730a064b22c8e5ea25c7ef7dde32bd94ab736934fb815f5
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.5.0"
++    version: "0.6.2"
+   clock:
+     dependency: transitive
+     description:
+       name: clock
+-      sha256: fddb70d9b5277016c77a80201021d40a2247104d9f4aa7bab7157b7e3f05b84b
++      sha256: e51d50bca3217c9a9fa2b41a30e4a38971133f5f9ec7a3d57bae095007f1d28e
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.1.2"
++    version: "1.1.3"
++  code_assets:
++    dependency: transitive
++    description:
++      name: code_assets
++      sha256: "1ef22a0be3af9370bd9481ac76db114db92bfe75d5ca2b2d7bc911764478a4d9"
++      url: "https://pub.dev"
++    source: hosted
++    version: "2.2.0"
+   collection:
+     dependency: transitive
+     description:
+@@ -109,18 +117,26 @@ packages:
+     dependency: transitive
+     description:
+       name: cross_file
+-      sha256: "7caf6a750a0c04effbb52a676dce9a4a592e10ad35c34d6d2d0e4811160d5670"
++      sha256: f141ea4f277af142a0356955707f6556f37b03947d39d55585981a06ca437bd6
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.3.4+2"
++    version: "0.3.5+5"
+   crypto:
+     dependency: "direct main"
+     description:
+       name: crypto
+-      sha256: "1e445881f28f22d6140f181e07737b22f1e099a5e1ff94b0af2f9e4a463f4855"
++      sha256: e3626ae6270383c9e3a549f34c9e4cd26c09ae6a9adaab2bf4737a00340efdc4
+       url: "https://pub.dev"
+     source: hosted
+-    version: "3.0.6"
++    version: "3.0.8"
++  cupertino_ui:
++    dependency: transitive
++    description:
++      name: cupertino_ui
++      sha256: c3eaf7f5bdfee36deb0b14a4cbf7602f1b6b8d8b8576b81f38fc08c25881c94c
++      url: "https://pub.dev"
++    source: hosted
++    version: "1.1.7"
+   device_info_plus:
+     dependency: "direct main"
+     description:
+@@ -141,26 +157,26 @@ packages:
+     dependency: "direct main"
+     description:
+       name: dio
+-      sha256: "253a18bbd4851fecba42f7343a1df3a9a4c1d31a2c1b37e221086b4fa8c8dbc9"
++      sha256: "852ec3b48cc431ac04fff978413c541502b67ffc3e26921e74e3d994694192c1"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "5.8.0+1"
++    version: "5.11.1"
+   dio_web_adapter:
+     dependency: transitive
+     description:
+       name: dio_web_adapter
+-      sha256: "7586e476d70caecaf1686d21eee7247ea43ef5c345eab9e0cc3583ff13378d78"
++      sha256: "3a1b2cd7be71086f38504956e3ebcd2837288d231ff454bafa78021244102bfc"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.1.1"
++    version: "2.2.2"
+   dynamic_color:
+     dependency: "direct main"
+     description:
+       name: dynamic_color
+-      sha256: eae98052fa6e2826bdac3dd2e921c6ce2903be15c6b7f8b6d8a5d49b5086298d
++      sha256: "4aeb76de323e8eb660bab5557d826ad7ebbf1434a598f0c6aa8a11a9696a6757"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.7.0"
++    version: "1.9.0"
+   fake_async:
+     dependency: transitive
+     description:
+@@ -173,10 +189,10 @@ packages:
+     dependency: transitive
+     description:
+       name: ffi
+-      sha256: "289279317b4b16eb2bb7e271abccd4bf84ec9bdcbe999e278a94b804f5630418"
++      sha256: "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.1.4"
++    version: "2.2.0"
+   file:
+     dependency: transitive
+     description:
+@@ -189,66 +205,66 @@ packages:
+     dependency: "direct main"
+     description:
+       name: file_selector
+-      sha256: "5019692b593455127794d5718304ff1ae15447dea286cdda9f0db2a796a1b828"
++      sha256: bd15e43e9268db636b53eeaca9f56324d1622af30e5c34d6e267649758c84d9a
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.0.3"
++    version: "1.1.0"
+   file_selector_android:
+     dependency: transitive
+     description:
+       name: file_selector_android
+-      sha256: "6bba3d590ee9462758879741abc132a19133600dd31832f55627442f1ebd7b54"
++      sha256: d670cd0ce77a2e785b18d8b4d0a8d6a222d6a813ec9b7ddf2790a1b4fb6fa92c
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.5.1+14"
++    version: "0.5.2+11"
+   file_selector_ios:
+     dependency: transitive
+     description:
+       name: file_selector_ios
+-      sha256: "94b98ad950b8d40d96fee8fa88640c2e4bd8afcdd4817993bd04e20310f45420"
++      sha256: "5b42ec0ef7626124b4624ea244341e9df780406793c204e89fa68a2e71af115c"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.5.3+1"
++    version: "0.5.3+7"
+   file_selector_linux:
+     dependency: transitive
+     description:
+       name: file_selector_linux
+-      sha256: "54cbbd957e1156d29548c7d9b9ec0c0ebb6de0a90452198683a7d23aed617a33"
++      sha256: da76400e7872ce7637ffdce12749ec24169c25f6195c28372208e65a24bcd2ab
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.9.3+2"
++    version: "0.9.4+1"
+   file_selector_macos:
+     dependency: transitive
+     description:
+       name: file_selector_macos
+-      sha256: "8c9250b2bd2d8d4268e39c82543bacbaca0fda7d29e0728c3c4bbb7c820fd711"
++      sha256: d785431f1910aac8a50e5c492cae912320158030a88703c67b9ef7f1f96fd7ba
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.9.4+3"
++    version: "0.9.5+2"
+   file_selector_platform_interface:
+     dependency: transitive
+     description:
+       name: file_selector_platform_interface
+-      sha256: a3994c26f10378a039faa11de174d7b78eb8f79e4dd0af2a451410c1a5c3f66b
++      sha256: "35e0bd61ebcdb91a3505813b055b09b79dfdc7d0aee9c09a7ba59ae4bb13dc85"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.6.2"
++    version: "2.7.0"
+   file_selector_web:
+     dependency: transitive
+     description:
+       name: file_selector_web
+-      sha256: c4c0ea4224d97a60a7067eca0c8fd419e708ff830e0c83b11a48faf566cec3e7
++      sha256: "73181fbc5257776d8ecaa6a94ab3c8e920ad143b9132a6d984a9271dfc6928d3"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.9.4+2"
++    version: "0.9.5"
+   file_selector_windows:
+     dependency: transitive
+     description:
+       name: file_selector_windows
+-      sha256: "320fcfb6f33caa90f0b58380489fc5ac05d99ee94b61aa96ec2bff0ba81d3c2b"
++      sha256: fbefc5fb92c6d3cbe8d284a2cd971b593bb07d2cd6da8557b81a862250b4acec
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.9.3+4"
++    version: "0.9.3+6"
+   fixnum:
+     dependency: transitive
+     description:
+@@ -261,10 +277,10 @@ packages:
+     dependency: "direct main"
+     description:
+       name: fluent_ui
+-      sha256: ccddccb8256f2d7c93838be8e01021cfe337070bb6b880d0f005c137d3e29224
++      sha256: "64ba322fea5236af10ed8f8dbdc9cff073159e07311e46788f65ee42b20f7ae5"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.15.1"
++    version: "4.18.1"
+   flutter:
+     dependency: "direct main"
+     description: flutter
+@@ -274,10 +290,10 @@ packages:
+     dependency: "direct main"
+     description:
+       name: flutter_file_dialog
+-      sha256: "9344b8f07be6a1b6f9854b723fb0cf84a8094ba94761af1d213589d3cb087488"
++      sha256: "3765fca2a6babe983730a3105e9d652d852fe463c44bb7713344f11bec40d393"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "3.0.2"
++    version: "3.3.6"
+   flutter_lints:
+     dependency: "direct dev"
+     description:
+@@ -321,26 +337,26 @@ packages:
+     dependency: transitive
+     description:
+       name: get_it
+-      sha256: "568d62f0e68666fb5d95519743b3c24a34c7f19d834b0658c46e26d778461f66"
++      sha256: "2b5c6b077aad30bba9782178baff6076a2044141f1d5f2f15b43bca3fbe74874"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "9.2.1"
+-  gtk:
++    version: "9.3.0"
++  hooks:
+     dependency: transitive
+     description:
+-      name: gtk
+-      sha256: e8ce9ca4b1df106e4d72dad201d345ea1a036cc12c360f1a7d5a758f78ffa42c
++      name: hooks
++      sha256: eaac480a35ec0814146c2c48d96aaa829e0e44a7662c88ae84c9edf4bc35651f
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.1.0"
++    version: "2.2.0"
+   http:
+     dependency: transitive
+     description:
+       name: http
+-      sha256: "2c11f3f94c687ee9bad77c171151672986360b2b001d109814ee7140b2cf261b"
++      sha256: "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.4.0"
++    version: "1.6.0"
+   http_parser:
+     dependency: transitive
+     description:
+@@ -353,10 +369,10 @@ packages:
+     dependency: transitive
+     description:
+       name: image
+-      sha256: f9881ff4998044947ec38d098bc7c8316ae1186fa786eddffdb867b9bc94dfce
++      sha256: bc13f61f0f5cb77936e78ae5dae3800f442718dac5d2bc4654f03c239230ed0c
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.8.0"
++    version: "4.13.1"
+   image_gallery_saver_plus:
+     dependency: "direct main"
+     description:
+@@ -369,26 +385,50 @@ packages:
+     dependency: "direct main"
+     description:
+       name: intl
+-      sha256: "3df61194eb431efc39c4ceba583b95633a403f46c9fd341e550ce0bfa50e9aa5"
++      sha256: "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.20.2"
++    version: "0.20.3"
+   io:
+     dependency: transitive
+     description:
+       name: io
+-      sha256: dfd5a80599cf0165756e3181807ed3e77daf6dd4137caaad72d0b7931597650b
++      sha256: "2635216ca6a737e60de577ffa1a48a0bec76ca8a62917cfc1bb88c14c570646f"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.0.5"
++    version: "1.1.0"
++  jni:
++    dependency: transitive
++    description:
++      name: jni
++      sha256: "19764f78f6b9e0d40f6395b04649d1046eb57f5ccf05afce50cc63e5a82777b0"
++      url: "https://pub.dev"
++    source: hosted
++    version: "1.2.1"
++  jni_flutter:
++    dependency: transitive
++    description:
++      name: jni_flutter
++      sha256: "586594ad345b403bda8a794b0b8a9e34298238b86c2a7d7f15160b092fe9ef3d"
++      url: "https://pub.dev"
++    source: hosted
++    version: "1.1.0"
++  jni_util:
++    dependency: transitive
++    description:
++      name: jni_util
++      sha256: "1ba86da04a5f2bf18fde2edb235587e70c5b0fc5bd4ba955f46b00942c3fc35f"
++      url: "https://pub.dev"
++    source: hosted
++    version: "1.0.0"
+   json_annotation:
+     dependency: transitive
+     description:
+       name: json_annotation
+-      sha256: "1ce844379ca14835a50d2f019a3099f419082cfdd231cd86a142af94dd5c6bb1"
++      sha256: "2a743920d81b7910627f68ee2c9ac1fc0bfee32b9fc3403587d7c6791ca12f80"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.9.0"
++    version: "4.12.0"
+   leak_tracker:
+     dependency: transitive
+     description:
+@@ -421,14 +461,30 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "3.0.0"
++  listen:
++    dependency: transitive
++    description:
++      name: listen
++      sha256: "47501a08016a43fcad79252439d723f50f14f88fa7bfd8a177e0a417e5c9e1f2"
++      url: "https://pub.dev"
++    source: hosted
++    version: "1.0.1"
++  logging:
++    dependency: transitive
++    description:
++      name: logging
++      sha256: c8245ada5f1717ed44271ed1c26b8ce85ca3228fd2ffdb75468ab01979309d61
++      url: "https://pub.dev"
++    source: hosted
++    version: "1.3.0"
+   matcher:
+     dependency: transitive
+     description:
+       name: matcher
+-      sha256: dc0b7dc7651697ea4ff3e69ef44b0407ea32c487a39fff6a4004fa585e901861
++      sha256: "31bd099b47c10cd1aeb55146a2d46ce0277630ecef3f7dae54ad7873f36696cd"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.12.19"
++    version: "0.12.20"
+   material_color_utilities:
+     dependency: transitive
+     description:
+@@ -437,38 +493,54 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "0.13.0"
++  material_ui:
++    dependency: transitive
++    description:
++      name: material_ui
++      sha256: "222670e8b0340f8dd873b21e7a5fcc7fd1872402faa3b21848cd6d96366a3c88"
++      url: "https://pub.dev"
++    source: hosted
++    version: "1.12.0"
+   math_expressions:
+     dependency: transitive
+     description:
+       name: math_expressions
+-      sha256: "2e1ceb974c2b1893c809a68c7005f1b63f7324db0add800a0e792b1ac8ff9f03"
++      sha256: "22aca3a24e445be5f42ecf186cbded1f9951bf9ec5eb48fcddbd55e102bb11f5"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "3.1.0"
++    version: "3.2.0"
+   meta:
+     dependency: transitive
+     description:
+       name: meta
+-      sha256: "1741988757a65eb6b36abe716829688cf01910bbf91c34354ff7ec1c3de2b349"
++      sha256: "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.18.0"
++    version: "1.19.0"
+   mime:
+     dependency: transitive
+     description:
+       name: mime
+-      sha256: "41a20518f0cb1256669420fdba0cd90d21561e560ac240f26ef8322e45bb7ed6"
++      sha256: bd47de35f07e27267e69c8c8b22edf9473bfee170a60d60fcc93730c5144b7f6
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.0.0"
++    version: "2.1.0"
+   msix:
+     dependency: "direct dev"
+     description:
+       name: msix
+-      sha256: bed33b53662c7eac66dc4f9b4176d03140307e6a892ab21ce529be6f74393db0
++      sha256: "61415c352e8aea084332b8a5514e6408c961c8cdeca202804fff1040eb555ac7"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "3.17.0"
++    version: "3.18.0"
++  objective_c:
++    dependency: transitive
++    description:
++      name: objective_c
++      sha256: c965d264fd4b0b4dd402dce9d049b70656bf98d3ca108b9bc55d2544ceadbe5e
++      url: "https://pub.dev"
++    source: hosted
++    version: "9.6.4"
+   package_config:
+     dependency: transitive
+     description:
+@@ -489,42 +561,42 @@ packages:
+     dependency: "direct main"
+     description:
+       name: path_provider
+-      sha256: "50c5dd5b6e1aaf6fb3a78b33f6aa3afca52bf903a8a5298f53101fdaee55bbcd"
++      sha256: a7f4874f987173da295a61c181b8ee71dab59b332a486b391babf26a1b884825
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.1.5"
++    version: "2.1.6"
+   path_provider_android:
+     dependency: transitive
+     description:
+       name: path_provider_android
+-      sha256: d0d310befe2c8ab9e7f393288ccbb11b60c019c6b5afc21973eeee4dda2b35e9
++      sha256: "69cbd515a62b94d32a7944f086b2f82b4ac40a1d45bebfc00813a430ab2dabcd"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.2.17"
++    version: "2.3.1"
+   path_provider_foundation:
+     dependency: transitive
+     description:
+       name: path_provider_foundation
+-      sha256: "4843174df4d288f5e29185bd6e72a6fbdf5a4a4602717eed565497429f179942"
++      sha256: "2a376b7d6392d80cd3705782d2caa734ca4727776db0b6ec36ef3f1855197699"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.4.1"
++    version: "2.6.0"
+   path_provider_linux:
+     dependency: transitive
+     description:
+       name: path_provider_linux
+-      sha256: f7a1fe3a634fe7734c8d3f2766ad746ae2a2884abe22e241a8b301bf5cac3279
++      sha256: "58c2005f147315b11e9b4a7bc889cd5203e250cba8e3f012dae259b4972b5c16"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.2.1"
++    version: "2.2.2"
+   path_provider_platform_interface:
+     dependency: transitive
+     description:
+       name: path_provider_platform_interface
+-      sha256: "88f5779f72ba699763fa3a3b06aa4bf6de76c8e5de842cf6f29e2e06476c2334"
++      sha256: "484838772624c3a4b94f1e44a3e19897fee738f2d5c4ce448443b0417f7c9dda"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.1.2"
++    version: "2.1.3"
+   path_provider_windows:
+     dependency: transitive
+     description:
+@@ -537,10 +609,10 @@ packages:
+     dependency: transitive
+     description:
+       name: petitparser
+-      sha256: "91bd59303e9f769f108f8df05e371341b15d59e995e6806aefab827b58336675"
++      sha256: "2f1564aadb14215e478563b5406cb80729d022158c01dc50c96013c2f7eb4790"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "7.0.2"
++    version: "7.1.0"
+   photo_view:
+     dependency: "direct main"
+     description:
+@@ -554,10 +626,10 @@ packages:
+     dependency: transitive
+     description:
+       name: platform
+-      sha256: "5d6b1b0036a5f331ebc77c850ebc8506cbc1e9416c27e59b439f917a902a4984"
++      sha256: a36d119c13416516a7b5913fbe8af8531e11633d784c550b2125f76c758524ec
+       url: "https://pub.dev"
+     source: hosted
+-    version: "3.1.6"
++    version: "3.2.0"
+   plugin_platform_interface:
+     dependency: transitive
+     description:
+@@ -570,18 +642,18 @@ packages:
+     dependency: transitive
+     description:
+       name: posix
+-      sha256: "6323a5b0fa688b6a010df4905a56b00181479e6d10534cecfecede2aa55add61"
++      sha256: "613646d076944f3acc125830af935b48d4b8a57a388691547bbfd25b434f4d63"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "6.0.3"
++    version: "6.5.4"
+   pub_semver:
+     dependency: transitive
+     description:
+       name: pub_semver
+-      sha256: "5bfcf68ca79ef689f8990d1160781b4bad40a3bd5e5218ad4076ddb7f4081585"
++      sha256: "261236774e8b1d69cfc6b9eabbc96c40f25e7a2d6b171f3385d4f65d5734fb24"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.2.0"
++    version: "2.2.1"
+   recase:
+     dependency: transitive
+     description:
+@@ -590,46 +662,54 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "4.1.0"
++  record_use:
++    dependency: transitive
++    description:
++      name: record_use
++      sha256: "1cb8564af8d43b464294411db9217f5ec04891c6f22ee2c32d73ae05e88a6bd2"
++      url: "https://pub.dev"
++    source: hosted
++    version: "1.1.1"
+   screen_retriever:
+     dependency: transitive
+     description:
+       name: screen_retriever
+-      sha256: "570dbc8e4f70bac451e0efc9c9bb19fa2d6799a11e6ef04f946d7886d2e23d0c"
++      sha256: ace919117a7520c13a50a6259e60c4a0d4cbe98809468792a91b5c5adada2aa6
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.2.0"
++    version: "0.2.2"
+   screen_retriever_linux:
+     dependency: transitive
+     description:
+       name: screen_retriever_linux
+-      sha256: f7f8120c92ef0784e58491ab664d01efda79a922b025ff286e29aa123ea3dd18
++      sha256: "7b52006a5ceae1f3d5af7f77188c3290d6e7d8ded16d99809bea84967c65c257"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.2.0"
++    version: "0.2.2"
+   screen_retriever_macos:
+     dependency: transitive
+     description:
+       name: screen_retriever_macos
+-      sha256: "71f956e65c97315dd661d71f828708bd97b6d358e776f1a30d5aa7d22d78a149"
++      sha256: a1489b99cce597c45a54b9aae1cd94c8d4705353b7e0bb2457a6e4de44e0ad8a
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.2.0"
++    version: "0.2.2"
+   screen_retriever_platform_interface:
+     dependency: transitive
+     description:
+       name: screen_retriever_platform_interface
+-      sha256: ee197f4581ff0d5608587819af40490748e1e39e648d7680ecf95c05197240c0
++      sha256: "94a5535277510a63184ca178ce12a1449bc0b38618879aa1c18bf57369c5064a"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.2.0"
++    version: "0.2.2"
+   screen_retriever_windows:
+     dependency: transitive
+     description:
+       name: screen_retriever_windows
+-      sha256: "449ee257f03ca98a57288ee526a301a430a344a161f9202b4fcc38576716fe13"
++      sha256: dafc6922b0bfbf1d48cf3ccbf519b4fff47bdcb820da1728ea6db675fecc9324
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.2.0"
++    version: "0.2.2"
+   scroll_pos:
+     dependency: transitive
+     description:
+@@ -663,42 +743,34 @@ packages:
+     dependency: transitive
+     description:
+       name: source_span
+-      sha256: "254ee5351d6cb365c859e20ee823c3bb479bf4a293c22d17a9f1bf144ce86f7c"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "1.10.1"
+-  sprintf:
+-    dependency: transitive
+-    description:
+-      name: sprintf
+-      sha256: "1fc9ffe69d4df602376b52949af107d8f5703b77cda567c4d7d86a0693120f23"
++      sha256: "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "7.0.0"
++    version: "1.10.2"
+   sqlite3:
+     dependency: "direct main"
+     description:
+       name: sqlite3
+-      sha256: c0503c69b44d5714e6abbf4c1f51a3c3cc42b75ce785f44404765e4635481d38
++      sha256: "3145bd74dcdb4fd6f5c6dda4d4e4490a8087d7f286a14dee5d37087290f0f8a2"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.7.6"
++    version: "2.9.4"
+   sqlite3_flutter_libs:
+     dependency: "direct main"
+     description:
+       name: sqlite3_flutter_libs
+-      sha256: e07232b998755fe795655c56d1f5426e0190c9c435e1752d39e7b1cd33699c71
++      sha256: "3ed7553eee7bb368f8950f58ba29f634e06e813c029aff6a0d60862b96de8454"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.5.34"
++    version: "0.6.0+eol"
+   stack_trace:
+     dependency: transitive
+     description:
+       name: stack_trace
+-      sha256: "8b27215b45d22309b5cddda1aa2b19bdfec9df0e765f2de506401c071d38d1b1"
++      sha256: "277654b3034d17ac6f9f1cb5595db011b1d5d41e8806866db28e0abaa101c490"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.12.1"
++    version: "1.12.2"
+   stream_channel:
+     dependency: transitive
+     description:
+@@ -715,6 +787,14 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "1.4.1"
++  synchronized:
++    dependency: transitive
++    description:
++      name: synchronized
++      sha256: a77637ebe1460f3b48cac89a790d2eb634f0a8593cab0d3f340c6db174ba9b94
++      url: "https://pub.dev"
++    source: hosted
++    version: "3.6.1+1"
+   term_glyph:
+     dependency: transitive
+     description:
+@@ -727,10 +807,10 @@ packages:
+     dependency: transitive
+     description:
+       name: test_api
+-      sha256: "949a932224383300f01be9221c39180316445ecb8e7547f70a41a35bf421fb9e"
++      sha256: "0a10344e901e5b2e63819567951cb6a06673ed6b84f40462188ff5a0c41f371f"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.7.11"
++    version: "0.7.14"
+   typed_data:
+     dependency: transitive
+     description:
+@@ -743,42 +823,42 @@ packages:
+     dependency: "direct main"
+     description:
+       name: url_launcher
+-      sha256: "9d06212b1362abc2f0f0d78e6f09f726608c74e3b9462e8368bb03314aa8d603"
++      sha256: e8cc955c97e06df9879140a1fe301f3d493f01b7c62dec7f46834be31d7e9fda
+       url: "https://pub.dev"
+     source: hosted
+-    version: "6.3.1"
++    version: "6.3.3"
+   url_launcher_android:
+     dependency: transitive
+     description:
+       name: url_launcher_android
+-      sha256: "8582d7f6fe14d2652b4c45c9b6c14c0b678c2af2d083a11b604caeba51930d79"
++      sha256: b8073b1e5173d63afe1a18985a75896d72f759d3bc1817eb1ae8d26e8527cceb
+       url: "https://pub.dev"
+     source: hosted
+-    version: "6.3.16"
++    version: "6.3.35"
+   url_launcher_ios:
+     dependency: "direct main"
+     description:
+       name: url_launcher_ios
+-      sha256: "7f2022359d4c099eea7df3fdf739f7d3d3b9faf3166fb1dd390775176e0b76cb"
++      sha256: "8faa1aab294f1ab4040b43660c887b0418d5fa4f0cffef76a484e6aa1092eb4a"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "6.3.3"
++    version: "6.4.2"
+   url_launcher_linux:
+     dependency: transitive
+     description:
+       name: url_launcher_linux
+-      sha256: "4e9ba368772369e3e08f231d2301b4ef72b9ff87c31192ef471b380ef29a4935"
++      sha256: "10f86fef4c2c43563fa6c211ff9cf757adf4d3ab762c56bd430664a947d70cd0"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "3.2.1"
++    version: "3.2.3"
+   url_launcher_macos:
+     dependency: transitive
+     description:
+       name: url_launcher_macos
+-      sha256: "17ba2000b847f334f16626a574c702b196723af2a289e7a93ffcb79acff855c2"
++      sha256: "5e835a3b869c2d70325349c81c5a45c28e20791265b67b2669da6b08c5cd5201"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "3.2.2"
++    version: "3.2.6"
+   url_launcher_platform_interface:
+     dependency: transitive
+     description:
+@@ -791,50 +871,50 @@ packages:
+     dependency: transitive
+     description:
+       name: url_launcher_web
+-      sha256: "4bd2b7b4dc4d4d0b94e5babfffbca8eac1a126c7f3d6ecbc1a11013faa3abba2"
++      sha256: "85c81589622fbc87c1c683aaea164d3604a7777495a79d91e39ffcdec39ddb34"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.4.1"
++    version: "2.4.3"
+   url_launcher_windows:
+     dependency: transitive
+     description:
+       name: url_launcher_windows
+-      sha256: "3284b6d2ac454cf34f114e1d3319866fdd1e19cdc329999057e44ffe936cfa77"
++      sha256: "6c5ad3f22cd4c38e089b81963b3cd7bb83b111b2df5dce008bb066162f42e429"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "3.1.4"
++    version: "3.1.6"
+   uuid:
+     dependency: transitive
+     description:
+       name: uuid
+-      sha256: a5be9ef6618a7ac1e964353ef476418026db906c4facdedaa299b7a2e71690ff
++      sha256: "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.5.1"
++    version: "4.6.0"
+   vector_math:
+     dependency: transitive
+     description:
+       name: vector_math
+-      sha256: d530bd74fea330e6e364cda7a85019c434070188383e1cd8d9777ee586914c5b
++      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.2.0"
++    version: "2.4.4"
+   vm_service:
+     dependency: transitive
+     description:
+       name: vm_service
+-      sha256: ddfa8d30d89985b96407efce8acbdd124701f96741f2d981ca860662f1c0dc02
++      sha256: "89b11d62e1040ee681af3b4f1c97a803ecbf010c6e8b9c5896ee5b08c3bf7b78"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "15.0.0"
++    version: "15.4.0"
+   web:
+     dependency: transitive
+     description:
+       name: web
+-      sha256: "868d88a33d8a87b18ffc05f9f030ba328ffefba92d6c127917a2ba740f9cfe4a"
++      sha256: e119e82ac4795c7925103b7cf3768191f33941b99e7ccffbd6c645201d9f606b
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.1.1"
++    version: "1.1.2"
+   webview_windows:
+     dependency: transitive
+     description:
+@@ -847,10 +927,10 @@ packages:
+     dependency: transitive
+     description:
+       name: win32
+-      sha256: "66814138c3562338d05613a6e368ed8cfb237ad6d64a9e9334be3f309acfca03"
++      sha256: d7cb55e04cd34096cd3a79b3330245f54cb96a370a1c27adb3c84b917de8b08e
+       url: "https://pub.dev"
+     source: hosted
+-    version: "5.14.0"
++    version: "5.15.0"
+   win32_registry:
+     dependency: "direct main"
+     description:
+@@ -863,10 +943,10 @@ packages:
+     dependency: "direct main"
+     description:
+       name: window_manager
+-      sha256: "7eb6d6c4164ec08e1bf978d6e733f3cebe792e2a23fb07cbca25c2872bfdbdcd"
++      sha256: "05c231fd7b23d2380f14c5cc10b7b93d60d4fa4a2fb4e0f032de27e44b5560e9"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.5.1"
++    version: "0.5.2"
+   xdg_directories:
+     dependency: transitive
+     description:
+@@ -875,94 +955,86 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "1.1.0"
+-  xml:
+-    dependency: transitive
+-    description:
+-      name: xml
+-      sha256: "971043b3a0d3da28727e40ed3e0b5d18b742fa5a68665cca88e74b7876d5e025"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "6.6.1"
+   yaml:
+     dependency: transitive
+     description:
+       name: yaml
+-      sha256: b9da305ac7c39faa3f030eccd175340f968459dae4af175130b3fc47e40d76ce
++      sha256: f67cdd8e07d3c6329146aaef1ba043542b3134c12489f553ca9a7435d1068aea
+       url: "https://pub.dev"
+     source: hosted
+-    version: "3.1.3"
++    version: "3.1.4"
+   zikzak_inappwebview:
+     dependency: "direct main"
+     description:
+       name: zikzak_inappwebview
+-      sha256: "7bb9cde0cb140bdcd0b7abda1db9b64854b1c681afde036c0b291a501fd03756"
++      sha256: c375c113fbd4a522775f606d41b32813b7e249c6222657eead12c5082803fc1b
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.4.2"
++    version: "4.10.0"
+   zikzak_inappwebview_android:
+     dependency: transitive
+     description:
+       name: zikzak_inappwebview_android
+-      sha256: b4c4595cd6d9ddd4063940ae4662e462661f1dc1c9222021aea3cf662889cf9b
++      sha256: "4d2652b36204b7f8db659ff3881d06b5459ea77028d2ff6e8b2e8a965c332ca7"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.4.2"
++    version: "4.10.0"
+   zikzak_inappwebview_internal_annotations:
+     dependency: transitive
+     description:
+       name: zikzak_inappwebview_internal_annotations
+-      sha256: "804a0ab44283c5fe017ff8ee56e0f8f483a6280e0651ac1f18c9aeaea4be458a"
++      sha256: "1847400165648caff711a48e024aa0ee0c041bec522640b1bd5fff018e77ea79"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.4.2"
++    version: "4.10.0"
+   zikzak_inappwebview_ios:
+     dependency: transitive
+     description:
+       name: zikzak_inappwebview_ios
+-      sha256: "22bb03160b1f74b8c783c8d38860ae00fa2489b080bf4171c3031d5d1485fa42"
++      sha256: fefdfafc2d0061dfaa40b451ac07b8c1bf9bc1f3fd3b1ef3aba3712274d5a8ba
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.4.2"
++    version: "4.10.0"
+   zikzak_inappwebview_linux:
+     dependency: transitive
+     description:
+       name: zikzak_inappwebview_linux
+-      sha256: "31af6f7f280efef6aa24d3b1b54c2aa3f8d1de697081444ea3123716e29ca00b"
++      sha256: ddb58a154aab6832dd2bda2d62e8a059384516af592f2b2b706ffb93deb16ae3
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.4.2"
++    version: "4.10.0"
+   zikzak_inappwebview_macos:
+     dependency: transitive
+     description:
+       name: zikzak_inappwebview_macos
+-      sha256: "23eacfe8c74e51a8d33fc41705bec82da030daff7ae45c29c5a1610584470c12"
++      sha256: bd3a889982ce67774b3c2db4c4915c42eaf1daacc744cf2b5ec0a2dcac9b8a5e
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.4.2"
++    version: "4.10.0"
+   zikzak_inappwebview_platform_interface:
+     dependency: transitive
+     description:
+       name: zikzak_inappwebview_platform_interface
+-      sha256: f1ae4e93dac0b1fd978293c0385c3e8d6f0bfde0d1dc0d618d1816d64de35a9f
++      sha256: c495af0b84d4cd9f32952b15c43e8bda0531304987b62f780d08f4d5ec8952b2
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.4.2"
++    version: "4.10.0"
+   zikzak_inappwebview_web:
+     dependency: transitive
+     description:
+       name: zikzak_inappwebview_web
+-      sha256: c49eb6ef34155d2e57249b7c2dffdcf4ce57ff485291ad69ad4c024377b01b4e
++      sha256: f23e0556167f5498f5e94e9a32ec13fbb6d5338585050993c01bc1e86fed4e38
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.4.2"
++    version: "4.10.0"
+   zikzak_inappwebview_windows:
+     dependency: transitive
+     description:
+       name: zikzak_inappwebview_windows
+-      sha256: b914c25e73c962ffaf366be3405c2722a5dc3ff8868e3667f0c1940932d63efb
++      sha256: fa3c37c017fe8fd8857776a780e481017a0b1888c203aa97db4a7b3de62dad7a
+       url: "https://pub.dev"
+     source: hosted
+-    version: "4.4.2"
++    version: "4.10.0"
+ sdks:
+-  dart: ">=3.11.0 <4.0.0"
+-  flutter: ">=3.44.1"
++  dart: ">=3.13.0 <4.0.0"
++  flutter: ">=3.47.0"
+--- pixes-1.2.3.orig/windows/flutter/generated_plugin_registrant.cc
++++ pixes-1.2.3/windows/flutter/generated_plugin_registrant.cc
+@@ -11,7 +11,6 @@
+ #include <file_selector_windows/file_selector_windows.h>
+ #include <screen_retriever_windows/screen_retriever_windows_plugin_c_api.h>
+ #include <share_plus/share_plus_windows_plugin_c_api.h>
+-#include <sqlite3_flutter_libs/sqlite3_flutter_libs_plugin.h>
+ #include <url_launcher_windows/url_launcher_windows.h>
+ #include <webview_windows/webview_windows_plugin.h>
+ #include <window_manager/window_manager_plugin.h>
+@@ -27,8 +26,6 @@ void RegisterPlugins(flutter::PluginRegi
+       registry->GetRegistrarForPlugin("ScreenRetrieverWindowsPluginCApi"));
+   SharePlusWindowsPluginCApiRegisterWithRegistrar(
+       registry->GetRegistrarForPlugin("SharePlusWindowsPluginCApi"));
+-  Sqlite3FlutterLibsPluginRegisterWithRegistrar(
+-      registry->GetRegistrarForPlugin("Sqlite3FlutterLibsPlugin"));
+   UrlLauncherWindowsRegisterWithRegistrar(
+       registry->GetRegistrarForPlugin("UrlLauncherWindows"));
+   WebviewWindowsPluginRegisterWithRegistrar(
+--- pixes-1.2.3.orig/windows/flutter/generated_plugins.cmake
++++ pixes-1.2.3/windows/flutter/generated_plugins.cmake
+@@ -8,13 +8,13 @@ list(APPEND FLUTTER_PLUGIN_LIST
+   file_selector_windows
+   screen_retriever_windows
+   share_plus
+-  sqlite3_flutter_libs
+   url_launcher_windows
+   webview_windows
+   window_manager
+ )
+ 
+ list(APPEND FLUTTER_FFI_PLUGIN_LIST
++  jni
+ )
+ 
+ set(PLUGIN_BUNDLED_LIBRARIES)
