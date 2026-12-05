@@ -1,8 +1,16 @@
+kwin-tabgroups (0.4.1-1nano) unstable; urgency=low
+
+  * New upstream release
+  [Upstream]
+    - open the tab menu under the click and close it on a click elsewhere
+
+ -- Christopher Roy Bratusek <nano@jpberlin.de>  Sat, 05 Dec 2026 10:46:57 +0100
+
 kwin-tabgroups (0.3.0-1nano) unstable; urgency=low
 
   * New upstream release
   [Upstream]
-  - simplify where the tab strip is placed
+    - simplify where the tab strip is placed
     - share the code for a tab leaving its group
     - remove data and checks nothing uses
     - don't drop a group when the system cancels a strip drag
