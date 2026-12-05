@@ -1,0 +1,28 @@
+Source: kwin-snow
+Section: kde
+Maintainer: Christopher Roy Bratusek <nano@jpberlin.de>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ kwin-dev,
+ qt6-base-dev,
+ qt6-quick3d-dev,
+ libkf6config-dev,
+ libkf6configwidgets-dev,
+ libkf6coreaddons-dev,
+ libkf6i18n-dev,
+ libkf6kcmutils-dev,
+ libkf6windowsystem-dev
+Standards-Version: 4.7.4
+Homepage: https://github.com/joepadmiraal/kwin-snow
+
+Package: kwin-snow
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: Snow for your Plasma Desktop
+ Snow is a native C++ KWin effect for KDE Plasma.
+ .
+ It makes snow fall over the desktop and accumulate on the
+ top edges of windows and panels.
