@@ -1,3 +1,12 @@
+emulationstation-de (3.5.0-2nano) unstable; urgency=low
+
+  * New build
+  [Nanolx]
+    - freeimage4-compat.diff for compatibility with libfreeimage4-4.2.1
+    - rebuild against libfreeimage4-4.2.1 to fix uninstallable state
+
+ -- Christopher Roy Bratusek <nano@jpberlin.de>  Sat, 19 Dec 2026 21:10:42 +0100
+
 emulationstation-de (3.5.0-1nano) unstable; urgency=low
 
   * New upstream release

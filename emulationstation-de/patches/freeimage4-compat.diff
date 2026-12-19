@@ -1,0 +1,122 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Christopher Roy Bratusek <nano@jpberlin.de>
+Date: Dez, 19 2026 20:12:03 +0100
+Subject: [PATCH] libfreeimage4-4.2.1 compat
+
+Make ES-DE compatible with FreeImage >= 3.19 / libfreeimage4
+FreeImage 3.19 and later no longer define the Windows compatibility types
+BYTE, DWORD and RGBQUAD in FreeImage.h, which breaks the build of
+ImageIO.cpp, GIFAnimComponent.cpp, MiximageGenerator.cpp and Scraper.cpp.
+This adds a small compatibility header that restores these definitions for
+affected FreeImage versions and includes it wherever <FreeImage.h> is used.
+.
+Can be dropped once ES-DE upstream is updated to a FreeImage release that
+handles this itself.
+
+---
+Forwarded: not-needed
+
+--- emulationstation-de-3.5.0.orig/es-app/src/MiximageGenerator.h
++++ emulationstation-de-3.5.0/es-app/src/MiximageGenerator.h
+@@ -15,6 +15,7 @@
+ #include "utils/CImgUtil.h"
+ 
+ #include <FreeImage.h>
++#include "FreeImageCompat.h"
+ #include <future>
+ 
+ using namespace cimg_library;
+--- emulationstation-de-3.5.0.orig/es-app/src/scrapers/Scraper.cpp
++++ emulationstation-de-3.5.0/es-app/src/scrapers/Scraper.cpp
+@@ -23,6 +23,7 @@
+ #endif
+ 
+ #include <FreeImage.h>
++#include "FreeImageCompat.h"
+ #include <cmath>
+ #include <fstream>
+ 
+@@ -535,14 +536,14 @@ void MediaDownloadHandle::update()
+                 }
+ 
+                 // Skip the first line as this can apparently lead to false positives.
+-                FreeImage_GetPixelColor(tempImage, 0, 1, &firstPixel);
++                ESDE_GET_PIXEL_COLOR(tempImage, 0, 1, firstPixel);
+ 
+                 for (unsigned int x {0}; x < width; ++x) {
+                     if (!emptyImage)
+                         break;
+                     // Skip the last line as well.
+                     for (unsigned int y {1}; y < height - 1; ++y) {
+-                        FreeImage_GetPixelColor(tempImage, x, y, &currPixel);
++                        ESDE_GET_PIXEL_COLOR(tempImage, x, y, currPixel);
+                         if (currPixel.rgbBlue != firstPixel.rgbBlue ||
+                             currPixel.rgbGreen != firstPixel.rgbGreen ||
+                             currPixel.rgbRed != firstPixel.rgbRed) {
+--- /dev/null
++++ emulationstation-de-3.5.0/es-core/src/FreeImageCompat.h
+@@ -0,0 +1,44 @@
++//  SPDX-License-Identifier: MIT
++//
++//  ES-DE Frontend
++//  FreeImageCompat.h
++//
++//  Compatibility definitions for FreeImage 3.19 and later (libfreeimage4),
++//  which no longer provides the Windows compatibility types that older
++//  versions of the library declared in FreeImage.h.
++//
++
++#ifndef ES_CORE_FREEIMAGE_COMPAT_H
++#define ES_CORE_FREEIMAGE_COMPAT_H
++
++#include <FreeImage.h>
++
++// FreeImage 3.19 removed BYTE, WORD, DWORD, LONG, BOOL and RGBQUAD from
++// FreeImage.h, which breaks the build of ImageIO.cpp, GIFAnimComponent.cpp,
++// MiximageGenerator.cpp and Scraper.cpp. Only define the types that are
++// actually used by the application, and only for affected FreeImage versions.
++#if FREEIMAGE_MAJOR_VERSION > 3 ||                                                             \
++    (FREEIMAGE_MAJOR_VERSION == 3 && FREEIMAGE_MINOR_VERSION >= 19)
++
++using BYTE = unsigned char;
++using DWORD = unsigned int;
++
++struct RGBQUAD {
++    unsigned char rgbBlue;
++    unsigned char rgbGreen;
++    unsigned char rgbRed;
++    unsigned char rgbReserved;
++};
++
++// Newer FreeImage releases changed the signature of FreeImage_GetPixelColor()
++// to take a FIRGBA8* instead of a RGBQUAD*. The application only compares
++// pixels for equality, so the byte order is irrelevant and a cast is safe.
++#define ESDE_GET_PIXEL_COLOR(dib, x, y, pixel) \
++    FreeImage_GetPixelColor(dib, x, y, reinterpret_cast<FIRGBA8*>(&pixel))
++
++#else // Older FreeImage versions with unchanged API.
++
++#define ESDE_GET_PIXEL_COLOR(dib, x, y, pixel) FreeImage_GetPixelColor(dib, x, y, &(pixel))
++
++#endif // FreeImage version check
++#endif // ES_CORE_FREEIMAGE_COMPAT_H
+--- emulationstation-de-3.5.0.orig/es-core/src/ImageIO.cpp
++++ emulationstation-de-3.5.0/es-core/src/ImageIO.cpp
+@@ -11,6 +11,7 @@
+ #include "Log.h"
+ 
+ #include <FreeImage.h>
++#include "FreeImageCompat.h"
+ #include <string.h>
+ 
+ std::vector<unsigned char> ImageIO::loadFromMemoryRGBA32(const unsigned char* data,
+--- emulationstation-de-3.5.0.orig/es-core/src/components/GIFAnimComponent.h
++++ emulationstation-de-3.5.0/es-core/src/components/GIFAnimComponent.h
+@@ -16,6 +16,7 @@
+ #include "utils/MathUtil.h"
+ 
+ #include <FreeImage.h>
++#include "FreeImageCompat.h"
+ #include <chrono>
+ 
+ class GIFAnimComponent : public GuiComponent
