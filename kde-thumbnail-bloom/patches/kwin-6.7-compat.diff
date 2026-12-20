@@ -1,0 +1,98 @@
+commit 7b2d1719a64a25478b2be223809f9fb204047b0e
+Author: Christopher Roy Bratušek <nano@jpberlin.de>
+Date:   Sun Dec 20 10:18:19 2026 +0100
+
+    fix build for KWin 6.7/KDE Frameworks 6.32 (Mistral)
+    
+    KWin 6.7 returns void from the paintWindow()/drawWindow() hooks; the
+    bool variant only appears in 6.8 (KWin 6.7.90). Convert both overrides
+    and their chain calls; everything else in the effect (prePaintScreen(),
+    prePaintWindow(), the two argument clientArea() overloads, the
+    desktopChanged connection, TimeLine::advance(view)) already matches the
+    KWin 6.7.4 API.
+
+diff --git a/src/thumbnailbloom.cpp b/src/thumbnailbloom.cpp
+index e4a1ac7..aea9346 100644
+--- a/src/thumbnailbloom.cpp
++++ b/src/thumbnailbloom.cpp
+@@ -3065,7 +3065,7 @@ void ThumbnailBloomEffect::prePaintWindow(
+     Effect::prePaintWindow(view, w, data);
+ }
+ 
+-bool ThumbnailBloomEffect::paintWindow(const RenderTarget &renderTarget,
++void ThumbnailBloomEffect::paintWindow(const RenderTarget &renderTarget,
+     const RenderViewport &viewport, EffectWindow *w, int mask, const Region &deviceRegion,
+     WindowPaintData &data)
+ {
+@@ -3083,7 +3083,7 @@ bool ThumbnailBloomEffect::paintWindow(const RenderTarget &renderTarget,
+     // result is success, not "painted": false aborts the rest of the pass
+     // (the cursor included).
+     if (isOwnOverlay(w)) {
+-        return true;
++        return;
+     }
+ 
+     // The lifted thumbnails are left out at their own places in the stacking
+@@ -3110,9 +3110,7 @@ bool ThumbnailBloomEffect::paintWindow(const RenderTarget &renderTarget,
+             applyTransform(w, it->second, data);
+         }
+ 
+-        if (!Effect::paintWindow(renderTarget, viewport, w, mask, deviceRegion, data)) {
+-            return false;
+-        }
++        Effect::paintWindow(renderTarget, viewport, w, mask, deviceRegion, data);
+ 
+         if (it != m_states.end()) {
+             drawCanvas(renderTarget, viewport, it->second, deviceRegion);
+@@ -3128,16 +3126,17 @@ bool ThumbnailBloomEffect::paintWindow(const RenderTarget &renderTarget,
+         drawLifted(renderTarget, viewport, m_liftedAbove, deviceRegion);
+     }
+ 
+-    return true;
++    return;
+ }
+ 
+-bool ThumbnailBloomEffect::drawWindow(const RenderTarget &renderTarget,
++void ThumbnailBloomEffect::drawWindow(const RenderTarget &renderTarget,
+     const RenderViewport &viewport, EffectWindow *w, int mask, const Region &deviceRegion,
+     WindowPaintData &data)
+ {
+     const auto it = m_states.find(w);
+     if (it == m_states.end() || !it->second.snapshot || !refreshSnapshot(w, it->second)) {
+-        return Effect::drawWindow(renderTarget, viewport, w, mask, deviceRegion, data);
++        Effect::drawWindow(renderTarget, viewport, w, mask, deviceRegion, data);
++        return;
+     }
+ 
+     // One quad over everything the window paints, in window coordinates: the
+@@ -3160,7 +3159,7 @@ bool ThumbnailBloomEffect::drawWindow(const RenderTarget &renderTarget,
+ 
+     paintSnapshot(renderTarget, viewport, w, it->second, deviceRegion, data, quads);
+ 
+-    return true;
++    return;
+ }
+ 
+ bool ThumbnailBloomEffect::isLifted(EffectWindow *w) const
+diff --git a/src/thumbnailbloom.h b/src/thumbnailbloom.h
+index ed47c6f..9f5b559 100644
+--- a/src/thumbnailbloom.h
++++ b/src/thumbnailbloom.h
+@@ -68,7 +68,7 @@ public:
+     void prePaintScreen(KWin::ScreenPrePaintData &data) override;
+     void prePaintWindow(
+         KWin::RenderView *view, KWin::EffectWindow *w, KWin::WindowPrePaintData &data) override;
+-    bool paintWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport,
++    void paintWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport,
+         KWin::EffectWindow *w, int mask, const KWin::Region &deviceRegion,
+         KWin::WindowPaintData &data) override;
+     /*!
+@@ -81,7 +81,7 @@ public:
+      * texture) is handed straight to the ordinary path and looks as it always
+      * did.
+      */
+-    bool drawWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport,
++    void drawWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport,
+         KWin::EffectWindow *w, int mask, const KWin::Region &deviceRegion,
+         KWin::WindowPaintData &data) override;
+     void postPaintScreen() override;
