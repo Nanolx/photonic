@@ -1,3 +1,48 @@
+zapzap (7.5.3-1nano) unstable; urgency=low
+
+  * New upstream release
+  [7.5.3]
+    hot fixes
+  [7.5.2]
+    fix(notifications): show chat photos when the chat name contains a slash
+    fix(notifications): keep portal notification photos after an icon-less notification
+    fix(accounts): prevent multi-profile crash in single-process mode
+    feat(notifications): respect system Do Not Disturb for WhatsApp's mes…
+    fix(browser): paste browser-copied images without rewriting the clipboard
+    Complete the Brazilian Portuguese (pt-BR) translation
+    test(notifications): keep the DND fan-out tests off the session bus
+    test: start WebEngine before timing the plain-text paste page loads
+    chore(i18n): complete the Italian translation
+    Add Czech (cs) interface translation
+    feat(i18n): add Indonesian interface translation
+    docs: restore the sticker auto-download guidance
+    chore(i18n): complete the Brazilian Portuguese translation
+    fix(browser): refuse local URL schemes from popups and escape notification markup
+    fix(launch): set desktop file name before constructing the app
+    fix(notifications): use d-bus notification servers default timeout
+    fix(ui): open the keyboard shortcuts window with Ctrl+?
+    fix(ui): move theme shortcuts off Ctrl+Alt to avoid AltGr conflicts
+    fix(browser): align message-yourself row in compact chat list
+    fix(browser): keep emoji panel on screen with compact chat list
+    fix(browser): stop the resizable chat list flickering in Calls
+    Release forced dark mode when the native WhatsApp theme recovers
+    fix(ui): give every settings row control an accessible name
+    fix(browser): stop reloading when the proxy refuses the credentials
+    fix(browser): space out the reloads after a renderer crash
+    fix(dictionaries): select the system dictionary on first launch
+    fix(flatpak): keep files dragged out of ZapZap reachable outside the sandbox
+    fix(browser): let dragged files from unshared folders reach WhatsApp
+    feat(proxy): add a switch to keep the proxy password out of the settings
+    Complete the European Portuguese (pt-PT) translation
+    fix(browser): paste a clipboard image only once
+    chore(i18n): complete the French translation
+    chore(i18n): complete the Spanish translation
+    fix(downloads): allow separate downloads after the first one
+    fix(downloads): do not save a permanent block from the repeated-download dialog
+    fix(app): keep a second instance off a profile that is still in use
+
+ -- Christopher Roy Bratusek <nano@jpberlin.de>  Tue, 22 Dec 2026 10:52:14 +0100
+
 zapzap (7.5.1-1nano) unstable; urgency=low
 
   * New upstream release
