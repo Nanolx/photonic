@@ -1,3 +1,14 @@
+kwin-snow (0.6.0-1nano) unstable; urgency=low
+
+  * New upstream release
+  [Upstream]
+    - Let the density slider go below 1 so a lower snow density is possible
+    - Don't lay caps on windows that have an opacity of 0
+    - Make crystal snow flakes prettier when they are small
+    - Allow snow to fall only on the desktop, behind windows and panels
+
+ -- Christopher Roy Bratusek <nano@jpberlin.de>  Thu, 24 Dec 2026 09:52:50 +0100
+
 kwin-snow (0.5.0-1nano) unstable; urgency=low
 
   * Initial release.
