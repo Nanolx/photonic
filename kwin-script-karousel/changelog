@@ -1,3 +1,11 @@
+kwin-script-karousel (0.20-1nano) unstable; urgency=low
+
+  * New upstream release
+    - fixed issue: [Bug] Plasma 6.8: window not repositioned after closing
+      another window (focus passes, geometry does not)
+
+ -- Christopher Roy Bratusek <nano@jpberlin.de>  Tue, 29 Dec 2026 20:59:26 +0100
+
 kwin-script-karousel (0.19-1nano) unstable; urgency=low
 
   * New upstream release
