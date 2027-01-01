@@ -1,0 +1,30 @@
+#!/usr/bin/make -f
+export DH_VERBOSE = 1
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export DEB_CFLAGS_MAINT_APPEND  = -Wall -pedantic
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,--as-needed
+
+%:
+	dh $@ --buildsystem=cargo
+
+execute_before_dh_auto_configure:
+	touch Cargo.lock
+	touch debian/cargo-checksum.json
+
+override_dh_auto_build:
+	dh_auto_build
+	cargo rustc --release --features c-api --lib --crate-type cdylib
+
+override_dh_auto_install:
+	mkdir -p debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)
+	mkdir -p debian/tmp/usr/include/
+	if [ -f $(CURDIR)/target/release/libtinylid.so ]; then \
+		cp $(CURDIR)/target/release/libtinylid.so debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/; \
+	elif [ -f $(CURDIR)/target/release/libtinylid.a ]; then \
+		cp $(CURDIR)/target/release/libtinylid.a debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/; \
+	fi
+	cp $(CURDIR)/include/tinylid.h debian/tmp/usr/include/
+
+override_dh_auto_clean:
+	rm -f Cargo.lock
+	dh_auto_clean

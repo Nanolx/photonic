@@ -1,0 +1,24 @@
+Source: tinylid
+Section: devel
+Maintainer: Christopher Roy Bratusek <nano@jpberlin.de>
+Build-Depends:
+ debhelper-compat (= 13),
+ cargo,
+ rustc
+Standards-Version: 4.7.4
+Homepage: https://github.com/dkaraush/tinylid
+
+Package: libtinylid-dev
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: Tiny Language Identification from audio speech for 58 languages
+ - Whisper-tiny encoder (4 layers) with 4-bit weights, fine-tuned further for 58 languages.
+ - Zero dependencies. no_std + alloc without the default std feature.
+ - SIMD: explicit NEON on ARM64, auto-vectorized SSE on x86-64 and SIMD128 on WebAssembly.
+ - Single-threaded, with no I/O. A loaded model is immutable, so the host can share it and
+   owns all concurrency. The opt-in threads feature splits large matrix multiplies across
+   cores on desktops.
+ .
+ This package contains the shared library and header for libtinylid
