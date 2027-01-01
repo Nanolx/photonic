@@ -1,0 +1,39 @@
+Source: wallet-engine
+Section: devel
+Maintainer: Christopher Roy Bratusek <nano@jpberlin.de>
+Build-Depends:
+ debhelper-compat (= 13),
+ cargo,
+ rustc
+Standards-Version: 4.7.4
+Homepage: https://github.com/desktop-app/wallet-engine
+
+Package: libwallet-engine-dev
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: Wallet Engine is a Rust library for TON wallet applications.
+ It gives Swift, Kotlin, and TypeScript applications the same wallet behavior.
+ .
+ Use Wallet Engine to:
+ .
+  - create and import wallets.
+  - protect recovery phrases with platform storage.
+  - parse, validate, and format TON addresses.
+  - parse ton://transfer/ links.
+  - read balances, enriched activity, and NFT collection metadata.
+  - load additional history pages.
+  - resolve .ton wallet records.
+  - create and decrypt encrypted transfer comments, including comments sent to
+  - signing keys that a key rotation replaced.
+  - rotate the wallet signing key without changing the wallet address.
+    sign and submit transfers.
+  - connect dApps, sign ton_proof, and approve TON Connect transactions.
+  - observe immutable wallet snapshots.
+  - cancel active wallet operations.
+ .
+ The engine supports mainnet and testnet. The host application supplies network
+ access and platform security services.
+ .
+ This package contains the shared library and header for libwallet-engine-dev

@@ -1,0 +1,32 @@
+#!/usr/bin/make -f
+export DH_VERBOSE = 1
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export DEB_CFLAGS_MAINT_APPEND  = -Wall -pedantic
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,--as-needed
+export CARGO_NET_OFFLINE = false
+
+%:
+	dh $@
+
+execute_before_dh_auto_configure:
+	touch Cargo.lock
+	touch debian/cargo-checksum.json
+
+override_dh_auto_build:
+	cargo rustc --release --lib --crate-type cdylib
+	cargo xtask bindings cpp
+
+override_dh_auto_install:
+	mkdir -p debian/libwallet-engine-dev/usr/lib/$(DEB_HOST_MULTIARCH)
+	mkdir -p debian/libwallet-engine-dev/usr/include/
+	cp target/release/libwallet_engine.so debian/libwallet-engine-dev/usr/lib/$(DEB_HOST_MULTIARCH)/
+	cp bindings/cpp-experimental/wallet_engine.hpp debian/libwallet-engine-dev/usr/include/
+	cp bindings/cpp-experimental/wallet_engine.cpp debian/libwallet-engine-dev/usr/include/
+	cp bindings/cpp-experimental/wallet_engine_scaffolding.hpp debian/libwallet-engine-dev/usr/include/
+
+override_dh_auto_clean:
+	rm -f Cargo.lock
+	rm -rf target/
+	rm -rf bindings/
+	cargo clean
+	dh_auto_clean
