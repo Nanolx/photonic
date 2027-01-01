@@ -1,0 +1,22 @@
+Source: tinyasr
+Section: devel
+Maintainer: Christopher Roy Bratusek <nano@jpberlin.de>
+Build-Depends:
+ debhelper-compat (= 13),
+ cargo,
+ rustc
+Standards-Version: 4.7.4
+Homepage: https://github.com/dkaraush/tinyasr
+
+Package: libtinyasr-dev
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: tinyasr is a lightweight speech recognition, written in Rust.
+ tinyasr is a lightweight speech recognition library and collection of quantized
+ INT4 Zipformer models bringing competitive, multilingual ASR accuracy at a tiny
+ download size (~30–38 MiB per model) for 75 languages to every device — mobile,
+ desktop, and browser (WebAssembly).
+ .
+ This package contains the shared library and header for libtinyasr
