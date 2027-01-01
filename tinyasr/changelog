@@ -1,3 +1,9 @@
+tinyasr (1:0.1.0+git20261217-1nano) unstable; urgency=low
+
+  * downgrade to 20261217, as ayugram uses tinyasr api v4
+
+ -- Christopher Roy Bratusek <nano@jpberlin.de>  Fri, 01 Jan 2027 15:43:06 +0100
+
 tinyasr (0.1.0+git20270101-1nano) unstable; urgency=low
 
   * New upstream release
