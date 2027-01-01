@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Christopher Roy Bratusek <nano@jpberlin.de>
-Date: Jan, 01 2027 12:59:13 +0100
+Date: Jan, 01 2027 15:09:08 +0100
 Subject: [PATCH] <short summary of the patch>
 
 TODO: Put a short summary on the line above and replace this paragraph
@@ -21,14 +21,14 @@ Forwarded: (no|not-needed|<patch-forwarded-url>)
 Applied-Upstream: <version>, (<commit-url>|commit:<commid-id>)
 Reviewed-By: <name and email of someone who approved/reviewed the patch>
 
---- wallet-engine-0.0.7+git20261123.orig/Cargo.toml
-+++ wallet-engine-0.0.7+git20261123/Cargo.toml
+--- wallet-engine-0.0.7+git20261002.orig/Cargo.toml
++++ wallet-engine-0.0.7+git20261002/Cargo.toml
 @@ -53,7 +53,7 @@ getrandom = { version = "=0.3.4", featur
  hmac = "=0.12.1"
  num-bigint = "=0.4.8"
  pbkdf2 = "=0.12.2"
 -serde = { version = "=1.0.229", features = ["derive"] }
 +serde = { version = "=1.0.230", features = ["derive"] }
- serde_json = "=1.0.151"
+ serde_json = "=1.0.157"
  sha2 = "=0.10.9"
  thiserror = "=2.0.17"
