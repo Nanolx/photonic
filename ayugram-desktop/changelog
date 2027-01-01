@@ -1,3 +1,34 @@
+ayugram-desktop (7.6.0-1nano) unstable; urgency=low
+
+  * New upstream release
+  [Nanolx]
+  * add dependency on libtinyasr-dev
+  * add dependency on libtinylid-dev (though tinylid was merged into tinyasr upstream,
+    telegram/ayugram require both)
+  * add dependency on libtmarkdown-dev
+  * add dependency on libtmath-dev
+  * add dependency on libwallet-engine-dev
+  * bump minimum required version for libtgowt-dev >= 1:0.20261225
+  * add dependency on libabsl-dev
+
+  [Upstream]
+  * Real chat background & wallpaper in message shots
+  * Platform, location and bitrate in message details
+  * Join date in the group members' context menu
+  * Microsoft translator
+  * Hide ads and filter posts in News
+  * Hide "News" and "Money" in the sidebar
+  * HTML widgets no longer run automatically (can be changed in settings)
+  * Force click preview for videos and round videos on macOS
+  * Improved switch animations
+  * Honorable mentions:
+    * Forwards count, based on a PR by Neurotoxin001
+    * AyuGram strings follow the selected language, based on a PR by oviron
+    * Hide similar channels in search by KingKord
+    * Link preview and view-once media fixes by Bush2021
+
+ -- Christopher Roy Bratusek <nano@jpberlin.de>  Fri, 01 Jan 2027 11:53:50 +0100
+
 ayugram-desktop (7.2.9-2nano) unstable; urgency=low
 
   * New build

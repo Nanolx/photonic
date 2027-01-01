@@ -21,7 +21,7 @@ Build-Depends:
  libqt6opengl6,
  libvulkan-dev,
  libgeoclue-2-dev,
- libtgowt-dev,
+ libtgowt-dev (>= 1:0.20261225),
  librange-v3-dev,
  gperf,
  libwebkitgtk-6.0-dev,
@@ -59,7 +59,13 @@ Build-Depends:
  libyuv-dev,
  libavif-dev,
  libtlottie-dev,
- tdlib-e2e
+ libtinyasr-dev,
+ libtinylid-dev,
+ libtmarkdown-dev,
+ libtmath-dev,
+ libwallet-engine-dev,
+ tdlib-e2e,
+ libabsl-dev
 Standards-Version: 4.7.4
 Homepage: https://github.com/AyuGram/AyuGramDesktop
 
