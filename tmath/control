@@ -1,0 +1,35 @@
+Source: tmath
+Section: devel
+Maintainer: Christopher Roy Bratusek <nano@jpberlin.de>
+Build-Depends:
+ debhelper-compat (= 13),
+ cargo,
+ rustc
+Standards-Version: 4.7.4
+Homepage: https://github.com/desktop-app/tmath
+
+Package: tmath-compare
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: LaTeX math layout for Telegram Desktop in safe Rust.
+ The engine takes a TeX formula and returns its metrics and a flat list of
+ drawing calls. The host paints that list, with Qt in Telegram Desktop.
+ The engine crate forbids unsafe. The C ABI crate holds the only unsafe code,
+ and only what a C interface needs.
+ .
+ This package contains the tool tmath-compare
+
+Package: libtmath-dev
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: LaTeX math layout for Telegram Desktop in safe Rust.
+ The engine takes a TeX formula and returns its metrics and a flat list of
+ drawing calls. The host paints that list, with Qt in Telegram Desktop.
+ The engine crate forbids unsafe. The C ABI crate holds the only unsafe code,
+ and only what a C interface needs.
+ .
+ This package contains the shared library and header for libtmath-dev
