@@ -1,0 +1,50 @@
+Source: tg-owt
+Section: net
+Maintainer: Christopher Roy Bratusek <nano@jpberlin.de>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake (>= 3.16),
+ g++ (>= 12),
+ pkg-config,
+ libssl-dev (>= 3.0),
+ libopus-dev (>= 1.5),
+ libavcodec-dev,
+ libavformat-dev,
+ libavutil-dev,
+ libswresample-dev,
+ libswscale-dev,
+ libdav1d-dev,
+ libjpeg-dev,
+ libopenh264-dev,
+ libvpx-dev (>= 1.10.0),
+ libsrtp2-dev (>= 2.8.0),
+ libabsl-dev (>= 20260107),
+ libglib2.0-dev,
+ libpipewire-0.3-dev,
+ libgbm-dev,
+ libdrm-dev,
+ libgl-dev,
+ libegl-dev,
+ libx11-dev,
+ libxcomposite-dev,
+ libxdamage-dev,
+ libxext-dev,
+ libxfixes-dev,
+ libxrandr-dev,
+ libxrender-dev,
+ libxtst-dev
+Standards-Version: 4.7.4
+Homepage: https://github.com/desktop-app/tg_owt
+
+Package: libtgowt-dev
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends}
+Description: telegram related WebRTC fork
+ This supporting package contains a reduced fork of WebRTC source code. It is
+ primarily needed for build support of video calls in Telegram Desktop. WebRTC
+ project, in general, provides applications real-time capabilities that work on
+ top of an open standard.
+
+
