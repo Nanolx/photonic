@@ -1,0 +1,45 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Christopher Roy Bratusek <nano@jpberlin.de>
+Date: Jan, 01 2027 11:04:31 +0100
+Subject: [PATCH] <short summary of the patch>
+
+TODO: Put a short summary on the line above and replace this paragraph
+with a longer explanation of this change. Complete the meta-information
+with other relevant fields (see below for details). To make it easier, the
+information below has been extracted from the changelog. Adjust it or drop
+it.
+
+---
+The information above should follow the Patch Tagging Guidelines,
+see https://dep.debian.net/deps/dep3/ to learn about the format. Here
+are templates for supplementary fields that you might want to add:
+
+Origin: (upstream|backport|vendor|other), (<patch-url>|commit:<commit-id>)
+Bug: <upstream-bugtracker-url>
+Bug-<Vendor>: <vendor-bugtracker-url>
+Forwarded: (no|not-needed|<patch-forwarded-url>)
+Applied-Upstream: <version>, (<commit-url>|commit:<commid-id>)
+Reviewed-By: <name and email of someone who approved/reviewed the patch>
+
+--- tlottie-1.0.7.orig/src/renderer/cpu/simd/avx2.rs
++++ tlottie-1.0.7/src/renderer/cpu/simd/avx2.rs
+@@ -25,7 +25,7 @@ use core::arch::x86_64::{
+   _mm256_loadu_si256, _mm256_mask_i32gather_epi32, _mm256_max_epi16, _mm256_max_ps, _mm256_min_epi16, _mm256_min_ps, _mm256_movemask_epi8, _mm256_mul_ps, _mm256_mullo_epi16, _mm256_or_ps,
+   _mm256_or_si256, _mm256_packus_epi16, _mm256_permute4x64_epi64, _mm256_set1_epi16, _mm256_set1_epi32, _mm256_set1_ps, _mm256_setr_epi16, _mm256_setr_ps, _mm256_setzero_ps, _mm256_setzero_si256,
+   _mm256_shufflehi_epi16, _mm256_shufflelo_epi16, _mm256_sqrt_ps, _mm256_srli_epi16, _mm256_storeu_si256, _mm256_sub_epi16, _mm256_sub_ps, _mm_cvtsi32_si128, _mm_unpacklo_epi16, _mm_unpacklo_epi8,
+-  _CMP_GE_OQ, _CMP_LT_OQ, _CMP_UNORD_Q,
++  _CMP_GE_OQ, _CMP_LT_OQ, _CMP_UNORD_Q, _mm256_min_epi32,
+ };
+ 
+ /// Widens the low 16 bytes of `v` (first 4 pixels) to 16 u16 lanes.
+--- tlottie-1.0.7.orig/src/renderer/cpu/simd/avx512.rs
++++ tlottie-1.0.7/src/renderer/cpu/simd/avx512.rs
+@@ -23,7 +23,7 @@ use core::arch::x86_64::{
+   _mm512_cmp_ps_mask, _mm512_cmpeq_epi16_mask, _mm512_cmpeq_epi32_mask, _mm512_cvtepu8_epi16, _mm512_cvttps_epi32, _mm512_cvtusepi16_epi8, _mm512_extracti64x4_epi64, _mm512_inserti32x4,
+   _mm512_inserti64x4, _mm512_loadu_si512, _mm512_mask_i32gather_epi32, _mm512_mask_mov_epi32, _mm512_max_epi16, _mm512_max_ps, _mm512_min_epi16, _mm512_min_ps, _mm512_mul_ps, _mm512_mullo_epi16,
+   _mm512_set1_epi16, _mm512_set1_epi32, _mm512_set1_ps, _mm512_setr_ps, _mm512_setzero_ps, _mm512_setzero_si512, _mm512_shufflehi_epi16, _mm512_shufflelo_epi16, _mm512_sqrt_ps, _mm512_srli_epi16,
+-  _mm512_storeu_si512, _mm512_sub_epi16, _mm512_sub_ps, _mm_cvtsi32_si128, _mm_unpacklo_epi16, _mm_unpacklo_epi8, _CMP_GE_OQ, _CMP_LT_OQ, _CMP_UNORD_Q,
++  _mm512_storeu_si512, _mm512_sub_epi16, _mm512_sub_ps, _mm_cvtsi32_si128, _mm_unpacklo_epi16, _mm_unpacklo_epi8, _CMP_GE_OQ, _CMP_LT_OQ, _CMP_UNORD_Q, _mm512_min_epi32, _mm512_cmpge_epi32_mask,
+ };
+ 
+ /// Widens the low 32 bytes of `v` (8 RGBA pixels / 32 Alpha8) to 32 u16 lanes.

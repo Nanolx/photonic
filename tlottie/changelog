@@ -1,3 +1,9 @@
+tlottie (1.0.7-1nano) unstable; urgency=low
+
+  * New upstream release
+
+ -- Christopher Roy Bratusek <nano@jpberlin.de>  Fri, 01 Jan 2027 11:59:22 +0100
+
 tlottie (1.0.6-3nano) unstable; urgency=low
 
   * properly build C-Api library
