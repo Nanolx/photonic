@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+export DH_VERBOSE = 1
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export DEB_CFLAGS_MAINT_APPEND  = -Wall -pedantic
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,--as-needed
+
+%:
+	dh $@ --buildsystem=cargo
+
+execute_before_dh_auto_configure:
+	touch Cargo.lock
+	touch debian/cargo-checksum.json
+
+override_dh_auto_build:
+	cargo build --release -p tmarkdown-c
+	cargo build --release -p tmarkdown-compare
+
+override_dh_auto_install:
+	mkdir -p debian/libtmarkdown-dev/usr/lib/$(DEB_HOST_MULTIARCH)
+	mkdir -p debian/libtmarkdown-dev/usr/include
+	cp target/release/libtmarkdown_c.so debian/libtmarkdown-dev/usr/lib/$(DEB_HOST_MULTIARCH)/
+	cp include/tmarkdown.h debian/libtmarkdown-dev/usr/include/
+	mkdir -p debian/tmarkdown-compare/usr/bin
+	cp target/release/tmarkdown_compare debian/tmarkdown-compare/usr/bin/tmarkdown-compare
+
+override_dh_auto_clean:
+	rm -f Cargo.lock
+	dh_auto_clean

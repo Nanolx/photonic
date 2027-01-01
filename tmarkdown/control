@@ -1,0 +1,37 @@
+Source: tmarkdown
+Section: devel
+Maintainer: Christopher Roy Bratusek <nano@jpberlin.de>
+Build-Depends:
+ debhelper-compat (= 13),
+ cargo,
+ rustc
+Standards-Version: 4.7.4
+Homepage: https://github.com/desktop-app/tmarkdown
+
+Package: tmarkdown-compare
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: The Markdown parser of cmark-gfm in safe Rust, for Telegram Desktop.
+ For every input, tmarkdown builds the tree cmark-gfm builds: the same nodes,
+ the same source positions, the same literals, URLs, list, table and task list
+ data, and the same footnote links. That includes cmark-gfm's quirks. The engine
+ crate forbids unsafe. The C interface crate holds the only unsafe code, and
+ only what a C interface needs.
+ .
+ This package contains the tool tmarkdown-compare
+
+Package: libtmarkdown-dev
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Description: The Markdown parser of cmark-gfm in safe Rust, for Telegram Desktop.
+ For every input, tmarkdown builds the tree cmark-gfm builds: the same nodes,
+ the same source positions, the same literals, URLs, list, table and task list
+ data, and the same footnote links. That includes cmark-gfm's quirks. The engine
+ crate forbids unsafe. The C interface crate holds the only unsafe code, and
+ only what a C interface needs.
+ .
+ This package contains the shared library and header for libtmarkdown-dev
