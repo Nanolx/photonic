@@ -1,3 +1,15 @@
+kwin-effect-aura-glow (3:50-1nano) unstable; urgency=low
+
+  * New upstream release
+  [Upstream]
+    - The values of the sliders in the preferences dialog can now be typed in directly.
+    - The KWin version now allows configuring each effect to trigger on window open only,
+      close only, or both.
+    - Fixed a memory leak which occurred when opening or closing windows after the session
+      was locked at least once.
+
+ -- Christopher Roy Bratusek <nano@jpberlin.de>  Sat, 02 Jan 2027 11:29:34 +0100
+
 kwin-effect-aura-glow (2:20260925-1nano) unstable; urgency=low
 
   * New git snapshot
